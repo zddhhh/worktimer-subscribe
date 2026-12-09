@@ -255,8 +255,6 @@ body {
   letter-spacing: -0.04em;
   color: var(--ink);
 }
-.active-today strong { color: var(--sea); }
-
 .hero-stage {
   position: relative;
   width: min(980px, 100%);
@@ -691,7 +689,6 @@ button:disabled { opacity: 0.6; cursor: wait; }
       <div class="meta-row">
         <p class="ver"><i></i><span id="ver">读取版本…</span></p>
         <p class="dl-total" id="dl-total" hidden><span>累计下载</span><strong></strong></p>
-        <p class="dl-total active-today" id="active-today" hidden title="今天打开过软件的安装数，不含工时和键鼠"><span>今日活跃</span><strong></strong></p>
         <p class="os-meta">Windows 10 / 11 · Windows 7 / 8</p>
       </div>
     </div>
@@ -710,7 +707,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
     </article>
     <article class="story-block">
       <h2>没有账号，数据只在本机</h2>
-      <p>不用注册，也不用登录。下班时间、工时账本和键鼠统计只保存在这台电脑上。每天匿名报一次「今天用过」；软件开着跨过零点也会算进新的一天。官网只显示人数，看不到是谁，也没有账本内容。</p>
+      <p>不用注册，也不用登录。手工填的下班时间、工时账本和键鼠统计都只保存在这台电脑上。代码用 MIT 协议开源，可以自己下载来检查。</p>
     </article>
     <article class="story-block">
       <h2>工时账本自动记</h2>
@@ -863,14 +860,6 @@ if (guessed === "win7") {
 const dlTotal = document.getElementById("dl-total");
 const STATS = "https://api.gitcode.com/api/v5/repos/mdslanruo/work-timer/download_statistics";
 
-function showActive(n) {
-  const el = document.getElementById("active-today");
-  if (!el) return;
-  const strong = el.querySelector("strong");
-  if (strong) strong.textContent = String(Number(n) || 0);
-  el.hidden = false;
-}
-
 function showDownloadsTotal(n) {
   const total = Number(n) || 0;
   if (!dlTotal || total <= 0) {
@@ -904,20 +893,15 @@ fetch(API + "?meta=1").then((r) => r.text()).then((text) => {
   let version = "";
   let got = {};
   let total = 0;
-  let active = null;
   try {
     const data = JSON.parse(text);
     version = String((data.version || "")).trim();
     got = data.downloads || {};
     total = Number(data.downloads_total || 0) || 0;
-    if (Object.prototype.hasOwnProperty.call(data, "active_today")) {
-      active = data.active_today;
-    }
   } catch (e) {}
   ver.textContent = version ? ("v" + String(version).replace(/^v/i, "")) : "版本暂不可用";
   if (total > 0) showDownloadsTotal(total);
   else loadDownloadsTotalFallback();
-  if (active !== null) showActive(active);
   const fb = fallbackDownloads(version);
   downloads = {
     main: String(got.main || fb.main || ""),
