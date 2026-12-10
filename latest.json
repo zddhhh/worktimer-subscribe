@@ -1,21 +1,21 @@
 {
-  "version": "1.4.85",
-  "tag": "v1.4.85",
-  "body": "WorkTimer 1.4.85\n\n- 修原生崩溃转储写失败，下次崩溃能留下 .dmp\n- 便于对上访问违规的函数\n\n# sha256(WorkTimer-Setup.exe): da8e65eb933908780f0c12e2873b1906acc4505f6cc66c8bbf422bd5ddb71e65\n# sha256(WorkTimer-Win7-Setup.exe): 9d2bd006081e5126dbfac54f513221d043824874d4e446eb969f25e1ec763a2c\n\n# sha256: da8e65eb933908780f0c12e2873b1906acc4505f6cc66c8bbf422bd5ddb71e65\n",
+  "version": "1.4.86",
+  "tag": "v1.4.86",
+  "body": "WorkTimer 1.4.86\n\n- 修原生崩溃转储写失败，下次崩溃能留下 .dmp\n- 便于对上访问违规的函数\n\n# sha256(WorkTimer-Setup.exe): 7aa1fc9478a1ab5fe172bb5d53761b42e000e4e2527753c8eed1d2a97044fc7c\n# sha256(WorkTimer-Win7-Setup.exe): 0e5c6ffaf8c7fae0ae01fec0a0cdab86a6e984db7a36dc13bda747eada56392c\n\n# sha256: 7aa1fc9478a1ab5fe172bb5d53761b42e000e4e2527753c8eed1d2a97044fc7c\n",
   "assets": [
     {
       "name": "WorkTimer-Setup.exe",
-      "sha256": "da8e65eb933908780f0c12e2873b1906acc4505f6cc66c8bbf422bd5ddb71e65",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.85/WorkTimer-Setup.exe"
+      "sha256": "7aa1fc9478a1ab5fe172bb5d53761b42e000e4e2527753c8eed1d2a97044fc7c",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.86/WorkTimer-Setup.exe"
     },
     {
       "name": "WorkTimer-Win7-Setup.exe",
-      "sha256": "9d2bd006081e5126dbfac54f513221d043824874d4e446eb969f25e1ec763a2c",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.85/WorkTimer-Win7-Setup.exe"
+      "sha256": "0e5c6ffaf8c7fae0ae01fec0a0cdab86a6e984db7a36dc13bda747eada56392c",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.86/WorkTimer-Win7-Setup.exe"
     }
   ],
   "downloads": {
-    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.85/WorkTimer-Setup.exe",
-    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.85/WorkTimer-Win7-Setup.exe"
+    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.86/WorkTimer-Setup.exe",
+    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.86/WorkTimer-Win7-Setup.exe"
   }
 }
