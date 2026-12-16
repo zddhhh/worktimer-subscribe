@@ -471,6 +471,23 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
+.channel.soon .dl {
+  pointer-events: none;
+  opacity: 0.72;
+  background: #e8edf3;
+  color: var(--fog);
+  box-shadow: none;
+  background-image: none;
+}
+.channel[data-os] {
+  cursor: pointer;
+}
+.channel.selected {
+  border-color: rgba(229, 106, 24, 0.42);
+  box-shadow:
+    0 18px 48px rgba(16, 20, 28, 0.08),
+    0 0 0 1px rgba(229, 106, 24, 0.16);
+}
 .channel {
   padding: 22px;
   border-radius: 24px;
@@ -679,7 +696,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
 
   <section class="hero-screen" id="top">
     <div class="hero-copy">
-      <p class="eyebrow">Windows 桌面小工具 · 免费开源</p>
+      <p class="eyebrow">桌面小工具 · 免费开源</p>
       <h1 class="hero-title">桌面上的<br><span>下班倒计时</span></h1>
       <p class="hero-support">上班点一下，填上今天几点到岗。8:45 到岗，下班就是 18:15，倒计时一直挂在桌面上。</p>
       <div class="hero-cta">
@@ -689,7 +706,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
       <div class="meta-row">
         <p class="ver"><i></i><span id="ver">读取版本…</span></p>
         <p class="dl-total" id="dl-total" hidden><span>累计下载</span><strong></strong></p>
-        <p class="os-meta">Windows 10 / 11 · Windows 7 / 8</p>
+        <p class="os-meta">Windows · KaihongOS 即将上架</p>
       </div>
     </div>
     <figure class="hero-stage">
@@ -754,9 +771,9 @@ button:disabled { opacity: 0.6; cursor: wait; }
   <section class="download-screen" id="download">
     <div class="download-head">
       <h1>下载 WorkTimer</h1>
-      <p>Windows 8.1 / 10 / 11 用主安装包，Windows 7 / 8 用 Win7 包，按系统挑一个就行。</p>
-      <p>选系统，下载安装包；链接打不开的话，填个邮箱，我们把下载链接寄给你。</p>
-      <p class="source-links">源码：<a href="https://gitcode.com/mdslanruo/work-timer" rel="noopener">GitCode</a> · <a href="https://github.com/zddhhh/work-timer" rel="noopener">GitHub</a>（安装包与更新以 GitCode Release 为准）</p>
+      <p>Windows 用安装包；KaihongOS / 开鸿桌面版原生 HAP，开鸿应用市场即将上架（不是 Windows 封装）。</p>
+      <p>选平台下载，或填邮箱：Windows 寄安装包链接，KaihongOS 只登记上架通知、现阶段不发 HAP。</p>
+      <p class="source-links">源码：<a href="https://gitcode.com/mdslanruo/work-timer" rel="noopener">GitCode</a> · <a href="https://github.com/zddhhh/work-timer" rel="noopener">GitHub</a>（Windows 安装包与 OTA 以 GitCode Release 为准）</p>
     </div>
 
     <div class="channels">
@@ -774,9 +791,16 @@ button:disabled { opacity: 0.6; cursor: wait; }
         <p class="tip" id="dl-hint-win7">老系统请用这一包。</p>
       </article>
 
+      <article class="channel soon" id="ch-ohos" data-os="ohos">
+        <h2>KaihongOS</h2>
+        <span class="file">开鸿应用市场 · 即将上架</span>
+        <a class="dl" id="dl-ohos" href="#mail">登记上架通知</a>
+        <p class="tip" id="dl-hint-ohos">包名 com.mdslanruo.worktimer；上架前只收邮箱意向，不发 HAP。</p>
+      </article>
+
       <article class="channel mail-channel" id="mail">
-        <h2>用邮箱接收下载链接</h2>
-        <p class="tip">填个邮箱，我们把下载链接寄过去。</p>
+        <h2>用邮箱接收</h2>
+        <p class="tip" id="mail-tip">填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时只登记上架通知。</p>
         <form id="f">
           <div class="mail-grid">
             <fieldset class="mail">
@@ -786,13 +810,13 @@ button:disabled { opacity: 0.6; cursor: wait; }
             <fieldset class="mail">
               <legend>接收方式</legend>
               <div class="modes">
-                <label><input type="radio" name="mode" value="once" checked> 只要这一版</label>
+                <label><input type="radio" name="mode" value="once" checked> 只要这一版 / 上架通知</label>
                 <label><input type="radio" name="mode" value="auto"> 以后每版都寄</label>
               </div>
             </fieldset>
           </div>
           <input type="hidden" name="os" id="mail-os" value="main">
-          <button type="submit">寄到邮箱</button>
+          <button type="submit" id="mail-submit">寄到邮箱</button>
           <p class="foot">发件邮箱：earoot@163.com</p>
         </form>
         <div id="out"></div>
@@ -801,7 +825,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
   </section>
 
   <footer class="site-foot">
-    WorkTimer · MIT 开源 · 源码在
+    WorkTimer · MIT 开源 · Windows 与 KaihongOS 同仓 · 源码在
     <a href="https://gitcode.com/mdslanruo/work-timer" rel="noopener">GitCode</a> /
     <a href="https://github.com/zddhhh/work-timer" rel="noopener">GitHub</a>
   </footer>
@@ -821,12 +845,39 @@ const dlWin7 = document.getElementById("dl-win7");
 const hint = document.getElementById("dl-hint");
 const hintWin7 = document.getElementById("dl-hint-win7");
 const mailOs = document.getElementById("mail-os");
+const mailTip = document.getElementById("mail-tip");
+const mailSubmit = document.getElementById("mail-submit");
 let downloads = { main: "", win7: "" };
 
 function guessOs() {
   const ua = navigator.userAgent || "";
   if (/Windows NT 6\.[12]/.test(ua)) return "win7";
   return "main";
+}
+
+function selectOs(os) {
+  const key = os === "win7" || os === "ohos" ? os : "main";
+  mailOs.value = key;
+  document.querySelectorAll(".channel[data-os]").forEach((el) => {
+    el.classList.toggle("selected", el.getAttribute("data-os") === key);
+    el.classList.toggle("guess", el.getAttribute("data-os") === key);
+  });
+  if (key === "ohos") {
+    dl.classList.add("ghost");
+    dlWin7.classList.add("ghost");
+    if (mailTip) mailTip.textContent = "已选 KaihongOS：只登记上架通知，现阶段不发 HAP。";
+    if (mailSubmit) mailSubmit.textContent = "登记上架通知";
+  } else {
+    if (key === "win7") {
+      dl.classList.add("ghost");
+      dlWin7.classList.remove("ghost");
+    } else {
+      dl.classList.remove("ghost");
+      dlWin7.classList.add("ghost");
+    }
+    if (mailTip) mailTip.textContent = "填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时只登记上架通知。";
+    if (mailSubmit) mailSubmit.textContent = "寄到邮箱";
+  }
 }
 
 function refreshDownload() {
@@ -850,12 +901,13 @@ function fallbackDownloads(version) {
 }
 
 const guessed = guessOs();
-document.getElementById(guessed === "win7" ? "ch-win7" : "ch-main").classList.add("guess");
-mailOs.value = guessed;
-if (guessed === "win7") {
-  dl.classList.add("ghost");
-  dlWin7.classList.remove("ghost");
-}
+selectOs(guessed);
+document.querySelectorAll(".channel[data-os]").forEach((el) => {
+  el.addEventListener("click", (ev) => {
+    if (ev.target.closest("a.dl") && el.getAttribute("data-os") !== "ohos") return;
+    selectOs(el.getAttribute("data-os"));
+  });
+});
 
 const dlTotal = document.getElementById("dl-total");
 const STATS = "https://api.gitcode.com/api/v5/repos/mdslanruo/work-timer/download_statistics";
