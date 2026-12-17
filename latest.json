@@ -1,21 +1,21 @@
 {
-  "version": "1.4.98",
-  "tag": "v1.4.98",
-  "body": "WorkTimer 1.4.98\n\n- 「雪夜归途」倒计时整体下移，标题略收，给顶部松枝灯串留出呼吸空间。\n\n# sha256(WorkTimer-Setup.exe): fde0c294ac26d66edc236433daf930dffadb043f939b102fb148940653433cfc\n# sha256(WorkTimer-Win7-Setup.exe): a9a769334d3c596aa76d2c6854d56b58a5d9aed0f7e62f2b0a6767ad8cb08aff\n\n# sha256: fde0c294ac26d66edc236433daf930dffadb043f939b102fb148940653433cfc\n",
+  "version": "1.4.99",
+  "tag": "v1.4.99",
+  "body": "WorkTimer 1.4.99\n\n- 修复最小化和恢复工时账本时倒计时会跳一下的问题。\n- 最小化后的账本页签贴合计时器上沿，跟随主卡缩放和换肤。\n\n# sha256(WorkTimer-Setup.exe): 2ce3e6a81763714feed7044fd2b5c107217f6cb7536f1e3588813e86e5f00251\n# sha256(WorkTimer-Win7-Setup.exe): 193e1dd4c0e1ff9a2d4d16dac80a8b68f6af7fed655523aa16beb57c9d2e6ee6\n\n# sha256: 2ce3e6a81763714feed7044fd2b5c107217f6cb7536f1e3588813e86e5f00251\n",
   "assets": [
     {
       "name": "WorkTimer-Setup.exe",
-      "sha256": "fde0c294ac26d66edc236433daf930dffadb043f939b102fb148940653433cfc",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.98/WorkTimer-Setup.exe"
+      "sha256": "2ce3e6a81763714feed7044fd2b5c107217f6cb7536f1e3588813e86e5f00251",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.99/WorkTimer-Setup.exe"
     },
     {
       "name": "WorkTimer-Win7-Setup.exe",
-      "sha256": "a9a769334d3c596aa76d2c6854d56b58a5d9aed0f7e62f2b0a6767ad8cb08aff",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.98/WorkTimer-Win7-Setup.exe"
+      "sha256": "193e1dd4c0e1ff9a2d4d16dac80a8b68f6af7fed655523aa16beb57c9d2e6ee6",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.99/WorkTimer-Win7-Setup.exe"
     }
   ],
   "downloads": {
-    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.98/WorkTimer-Setup.exe",
-    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.98/WorkTimer-Win7-Setup.exe"
+    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.99/WorkTimer-Setup.exe",
+    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.99/WorkTimer-Win7-Setup.exe"
   }
 }
