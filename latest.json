@@ -1,21 +1,21 @@
 {
-  "version": "1.4.96",
-  "tag": "v1.4.96",
-  "body": "WorkTimer 1.4.96\n\n- 修复同一次启动中再次播放圣诞开场可能闪退的问题，包括在「圣诞」和「雪夜归途」之间切换后重播。\n\n# sha256(WorkTimer-Setup.exe): a53bfb82790e76911dae330cd10b0dfd59b6b1d613e21cb936f2391ff7fc5e1e\n# sha256(WorkTimer-Win7-Setup.exe): 63ffad8480753f0dcd160d8bdbb709241a9ed068fdf814ee6b2ca2f73b3bdd7d\n\n# sha256: a53bfb82790e76911dae330cd10b0dfd59b6b1d613e21cb936f2391ff7fc5e1e\n",
+  "version": "1.4.97",
+  "tag": "v1.4.97",
+  "body": "WorkTimer 1.4.97\n\n- 原版「圣诞」开场的「冬夜限定」改为小字题签，轻轻浮现，停稳后不再突然放大。\n- 调整标题与灯串的间距，超宽屏下也留出更多空间。\n\n# sha256(WorkTimer-Setup.exe): 22763a134bd47b2c7716dd6313393068876966fe10ddc4d66103a0961e6d5796\n# sha256(WorkTimer-Win7-Setup.exe): b79a4e42a714acc64c5f8bc0d91dc6fa5d5e7af9f6de6129713eb978ed9b0cf1\n\n# sha256: 22763a134bd47b2c7716dd6313393068876966fe10ddc4d66103a0961e6d5796\n",
   "assets": [
     {
       "name": "WorkTimer-Setup.exe",
-      "sha256": "a53bfb82790e76911dae330cd10b0dfd59b6b1d613e21cb936f2391ff7fc5e1e",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.96/WorkTimer-Setup.exe"
+      "sha256": "22763a134bd47b2c7716dd6313393068876966fe10ddc4d66103a0961e6d5796",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.97/WorkTimer-Setup.exe"
     },
     {
       "name": "WorkTimer-Win7-Setup.exe",
-      "sha256": "63ffad8480753f0dcd160d8bdbb709241a9ed068fdf814ee6b2ca2f73b3bdd7d",
-      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.96/WorkTimer-Win7-Setup.exe"
+      "sha256": "b79a4e42a714acc64c5f8bc0d91dc6fa5d5e7af9f6de6129713eb978ed9b0cf1",
+      "url": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.97/WorkTimer-Win7-Setup.exe"
     }
   ],
   "downloads": {
-    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.96/WorkTimer-Setup.exe",
-    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.96/WorkTimer-Win7-Setup.exe"
+    "main": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.97/WorkTimer-Setup.exe",
+    "win7": "https://gitcode.com/mdslanruo/work-timer/releases/download/v1.4.97/WorkTimer-Win7-Setup.exe"
   }
 }
