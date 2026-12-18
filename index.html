@@ -706,7 +706,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
       <div class="meta-row">
         <p class="ver"><i></i><span id="ver">读取版本…</span></p>
         <p class="dl-total" id="dl-total" hidden><span>累计下载</span><strong></strong></p>
-        <p class="os-meta">Windows · KaihongOS 即将上架</p>
+        <p class="os-meta">Windows · KaihongOS 已上架</p>
       </div>
     </div>
     <figure class="hero-stage">
@@ -771,8 +771,8 @@ button:disabled { opacity: 0.6; cursor: wait; }
   <section class="download-screen" id="download">
     <div class="download-head">
       <h1>下载 WorkTimer</h1>
-      <p>Windows 用安装包；KaihongOS / 开鸿桌面版原生 HAP，开鸿应用市场即将上架（不是 Windows 封装）。</p>
-      <p>选平台下载，或填邮箱：Windows 寄安装包链接，KaihongOS 只登记上架通知、现阶段不发 HAP。</p>
+      <p>Windows 用安装包；KaihongOS / 开鸿桌面版请到开鸿应用市场搜索「下班计时」（包名 com.mdslanruo.worktimer）。</p>
+      <p>选平台下载，或填邮箱：Windows 寄安装包链接，KaihongOS 可登记市场更新通知。</p>
       <p class="source-links">源码：<a href="https://gitcode.com/mdslanruo/work-timer" rel="noopener">GitCode</a> · <a href="https://github.com/zddhhh/work-timer" rel="noopener">GitHub</a>（Windows 安装包与 OTA 以 GitCode Release 为准）</p>
     </div>
 
@@ -791,16 +791,16 @@ button:disabled { opacity: 0.6; cursor: wait; }
         <p class="tip" id="dl-hint-win7">老系统请用这一包。</p>
       </article>
 
-      <article class="channel soon" id="ch-ohos" data-os="ohos">
+      <article class="channel" id="ch-ohos" data-os="ohos">
         <h2>KaihongOS</h2>
-        <span class="file">开鸿应用市场 · 即将上架</span>
-        <a class="dl" id="dl-ohos" href="#mail">登记上架通知</a>
-        <p class="tip" id="dl-hint-ohos">包名 com.mdslanruo.worktimer；上架前只收邮箱意向，不发 HAP。</p>
+        <span class="file">开鸿应用市场 · 搜索「下班计时」</span>
+        <a class="dl" id="dl-ohos" href="https://developer.kaihong.com/match" target="_blank" rel="noopener">打开开鸿开发者 / 市场入口</a>
+        <p class="tip" id="dl-hint-ohos">包名 com.mdslanruo.worktimer；桌面版在应用市场搜索安装。详情深链有了会改成直达。</p>
       </article>
 
       <article class="channel mail-channel" id="mail">
         <h2>用邮箱接收</h2>
-        <p class="tip" id="mail-tip">填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时只登记上架通知。</p>
+        <p class="tip" id="mail-tip">填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时登记市场更新通知。</p>
         <form id="f">
           <div class="mail-grid">
             <fieldset class="mail">
@@ -865,8 +865,8 @@ function selectOs(os) {
   if (key === "ohos") {
     dl.classList.add("ghost");
     dlWin7.classList.add("ghost");
-    if (mailTip) mailTip.textContent = "已选 KaihongOS：只登记上架通知，现阶段不发 HAP。";
-    if (mailSubmit) mailSubmit.textContent = "登记上架通知";
+    if (mailTip) mailTip.textContent = "已选 KaihongOS：登记市场更新通知（不发 Windows 安装包）。";
+    if (mailSubmit) mailSubmit.textContent = "登记更新通知";
   } else {
     if (key === "win7") {
       dl.classList.add("ghost");
@@ -875,7 +875,7 @@ function selectOs(os) {
       dl.classList.remove("ghost");
       dlWin7.classList.add("ghost");
     }
-    if (mailTip) mailTip.textContent = "填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时只登记上架通知。";
+    if (mailTip) mailTip.textContent = "填个邮箱；当前选中 Windows 时寄下载链接，选中 KaihongOS 时登记市场更新通知。";
     if (mailSubmit) mailSubmit.textContent = "寄到邮箱";
   }
 }
